@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chandan Dash — Engineering Manager, Open Banking</title>
+<meta name="description" content="Chandan Dash is an Engineering Manager on NAB's Open Banking platform in Melbourne. Sixteen years across testing, analysis, product ownership and engineering leadership.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #EDF0F3;
+    --ink: #17202B;
+    --steel: #4E6A86;
+    --rule: #C7CFD8;
+    --canary: #F3C531;
+    --mist: #DCE2E8;
+    --font: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --measure: 64ch;
+    --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-feature-settings: "tnum" 1;
+  }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { padding-inline: var(--gutter); max-width: 76rem; margin-inline: auto; }
+
+  /* ---------- top bar ---------- */
+  .top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-block: 1.5rem; gap: 1rem; flex-wrap: wrap;
+    font-size: 0.9375rem;
+  }
+  .top nav { display: flex; gap: 1.5rem; }
+  .top nav a { text-decoration: none; }
+  .top nav a:hover { text-decoration: underline; }
+  .top .where { color: var(--steel); }
+
+  /* ---------- hero ---------- */
+  .hero { padding-block: clamp(3rem, 10vw, 7.5rem) 0; }
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(3rem, 11vw, 8.5rem);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+  }
+  .hero .role {
+    margin: 1.75rem 0 0;
+    max-width: 30ch;
+    font-size: clamp(1.375rem, 2.6vw, 2rem);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .hero .role span { color: var(--steel); }
+
+  /* ---------- the track ---------- */
+  .track { margin: clamp(3.5rem, 8vw, 6rem) 0 0; }
+  .track-caption {
+    display: flex; justify-content: space-between; gap: 1rem;
+    font-size: 0.9375rem; color: var(--steel); margin-bottom: 0.75rem;
+  }
+  .bar {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--cols);
+    height: clamp(3.25rem, 7vw, 4.75rem);
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+  .seg { position: relative; border-right: 1px solid var(--paper); }
+  .seg:last-child { border-right: 0; }
+  .seg.test { background: var(--mist); }
+  .seg.analysis { background: #B9C6D3; }
+  .seg.product { background: var(--steel); }
+  .seg.lead { background: var(--canary); }
+  .seg.lead::after {
+    content: ""; position: absolute; right: -1px; top: -0.6rem; bottom: -0.6rem;
+    width: 3px; background: var(--ink);
+  }
+  .ticks { position: relative; height: 1.5rem; margin-top: 0.5rem; font-size: 0.8125rem; color: var(--steel); }
+  .ticks span { position: absolute; top: 0; left: var(--x); transform: translateX(-50%); white-space: nowrap; }
+  .ticks span::before { content: ""; position: absolute; left: 50%; top: -0.55rem; height: 0.4rem; border-left: 1px solid var(--ink); }
+  .phases {
+    list-style: none; padding: 0; margin: 2.25rem 0 0;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem 2rem;
+  }
+  .phases li { border-top: 1px solid var(--rule); padding-top: 0.9rem; }
+  .phases .swatch {
+    display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.5rem;
+    vertical-align: -0.05rem; border: 1px solid var(--ink);
+  }
+  .phases b { font-weight: 700; }
+  .phases .yrs { display: block; color: var(--steel); font-size: 0.9375rem; }
+  .phases p { margin: 0.4rem 0 0; font-size: 0.9375rem; line-height: 1.5; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bar { clip-path: inset(0 100% 0 0); animation: draw 1.6s cubic-bezier(.6,.05,.25,1) 0.3s forwards; }
+    @keyframes draw { to { clip-path: inset(0 0 0 0); } }
+  }
+
+  /* ---------- sections ---------- */
+  section.block {
+    display: grid;
+    grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr);
+    gap: 1rem 3rem;
+    padding-block: clamp(3.5rem, 8vw, 6rem);
+    border-top: 1px solid var(--rule);
+  }
+  section.block:first-of-type { margin-top: clamp(4rem, 9vw, 7rem); }
+  section.block > h2 {
+    margin: 0; font-size: 1.125rem; font-weight: 700; letter-spacing: -0.005em;
+  }
+  .lede {
+    margin: 0; max-width: 28ch;
+    font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.2;
+    font-weight: 600; letter-spacing: -0.02em;
+  }
+  .prose { max-width: var(--measure); }
+  .prose p { margin: 1.25rem 0 0; }
+
+  /* what I've changed */
+  .changes { list-style: none; margin: 0; padding: 0; max-width: var(--measure); }
+  .changes li { padding-block: 1.4rem; border-bottom: 1px solid var(--rule); }
+  .changes li:first-child { padding-top: 0; }
+  .changes h3 { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+  .changes p { margin: 0.35rem 0 0; }
+  .shift {
+    display: inline-flex; align-items: baseline; gap: 0.6rem; margin-top: 0.75rem;
+    font-weight: 700; font-size: 1.5rem; letter-spacing: -0.02em;
+  }
+  .shift s { color: var(--steel); font-weight: 500; text-decoration-thickness: 2px; }
+  .shift mark { background: var(--canary); color: var(--ink); padding: 0 0.3rem; }
+
+  /* experience */
+  .roles { margin: 0; max-width: 52rem; }
+  .employer { padding-block: 1.6rem; border-bottom: 1px solid var(--rule); }
+  .employer:first-child { padding-top: 0; }
+  .employer-head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap;
+  }
+  .employer-head h3 { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+  .employer-head .loc { color: var(--steel); font-size: 0.9375rem; }
+  .role-row {
+    display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.25rem 1.5rem;
+    margin-top: 0.85rem;
+  }
+  .role-row .when { color: var(--steel); font-size: 0.9375rem; padding-top: 0.1rem; }
+  .role-row .what b { font-weight: 600; }
+  .role-row .what p { margin: 0.25rem 0 0; font-size: 0.9375rem; max-width: 58ch; }
+  .now { background: var(--canary); padding: 0 0.3rem; font-size: 0.8125rem; font-weight: 700; margin-left: 0.4rem; }
+
+  /* certs */
+  .certs { list-style: none; margin: 0; padding: 0; max-width: 46rem; }
+  .certs li {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem;
+    padding-block: 0.85rem; border-bottom: 1px solid var(--rule);
+  }
+  .certs li:first-child { padding-top: 0; }
+  .certs .issuer { display: block; color: var(--steel); font-size: 0.9375rem; }
+  .certs time { color: var(--steel); font-size: 0.9375rem; white-space: nowrap; }
+
+  /* toolkit */
+  .kit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2.5rem; max-width: 52rem; }
+  .kit h3 { margin: 0 0 0.4rem; font-size: 1rem; font-weight: 700; }
+  .kit p { margin: 0; font-size: 0.9375rem; color: var(--ink); }
+
+  /* contact */
+  .contact { padding-block: clamp(4rem, 10vw, 8rem); border-top: 1px solid var(--ink); }
+  .contact h2.big { margin: 0; max-width: 18ch; font-size: clamp(2rem, 5.5vw, 4rem); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.25rem; }
+  .links a {
+    display: inline-block; padding: 0.7rem 1.15rem; border: 1px solid var(--ink);
+    text-decoration: none; font-weight: 600;
+  }
+  .links a:hover { background: var(--ink); color: var(--paper); }
+  .links a.primary { background: var(--ink); color: var(--paper); }
+  .links a.primary:hover { background: var(--canary); color: var(--ink); border-color: var(--ink); }
+  footer { padding-block: 1.5rem 2.5rem; font-size: 0.875rem; color: var(--steel); }
+
+  @media (max-width: 760px) {
+    section.block { grid-template-columns: 1fr; }
+    .phases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kit { grid-template-columns: 1fr; }
+    .role-row { grid-template-columns: 1fr; gap: 0; }
+    .ticks span.minor { display: none; }
+  }
+  @media (max-width: 420px) {
+    .phases { grid-template-columns: 1fr; }
+    .top nav { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <span><b>Chandan Dash</b> <span class="where">Melbourne</span></span>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Chandan<br>Dash</h1>
+      <p class="role">Engineering Manager for NAB’s Open Banking platform. <span>I help teams ship secure software, and ship it calmly.</span></p>
+
+      <figure class="track" aria-labelledby="track-cap">
+        <figcaption class="track-caption" id="track-cap">
+          <span>Sixteen years, drawn to scale</span>
+          <span>2010 to now</span>
+        </figcaption>
+        <!-- months: test Mar2010–Aug2018 = 101, analysis Aug2018–Mar2021 = 31, product Mar2021–May2022 = 14, lead May2022–Dec2026 = 55 -->
+        <div class="bar" style="--cols: 101fr 31fr 14fr 55fr" role="img"
+             aria-label="Career timeline: testing 2010 to 2018, business and systems analysis 2018 to 2021, product ownership 2021 to 2022, engineering management 2022 to present.">
+          <div class="seg test"></div>
+          <div class="seg analysis"></div>
+          <div class="seg product"></div>
+          <div class="seg lead"></div>
+        </div>
+        <div class="ticks" aria-hidden="true">
+          <span style="--x:10.95%">2012</span><span class="minor" style="--x:22.89%">2014</span><span style="--x:34.83%">2016</span><span class="minor" style="--x:46.77%">2018</span><span style="--x:58.71%">2020</span><span class="minor" style="--x:70.65%">2022</span><span style="--x:82.59%">2024</span><span class="minor" style="--x:94.53%">2026</span>
+        </div>
+        <ul class="phases">
+          <li><span class="swatch" style="background:var(--mist)"></span><b>Testing</b><span class="yrs">2010 – 2018</span>
+            <p>Verification and validation in Bengaluru, then onshore–offshore test leadership in Sydney.</p></li>
+          <li><span class="swatch" style="background:#B9C6D3"></span><b>Analysis</b><span class="yrs">2018 – 2021</span>
+            <p>Technical BA on mobile apps and microservices: domain models, data models, API mapping.</p></li>
+          <li><span class="swatch" style="background:var(--steel)"></span><b>Product</b><span class="yrs">2021 – 2022</span>
+            <p>Product Owner on NAB’s Open Banking platform during the Consumer Data Right rollout.</p></li>
+          <li><span class="swatch" style="background:var(--canary)"></span><b>Engineering leadership</b><span class="yrs">2022 – now</span>
+            <p>Engineering Manager and service owner for the same platform.</p></li>
+        </ul>
+      </figure>
+    </div>
+
+    <section class="block" id="about" aria-labelledby="about-h">
+      <h2 id="about-h">About</h2>
+      <div>
+        <p class="lede">I came to engineering leadership through testing, analysis and product, so I care about the whole path to production.</p>
+        <div class="prose">
+          <p>Today I’m service owner for more than 25 applications on NAB’s Open Banking platform and lead a team of over 18 engineers across onshore and offshore locations. The work spans micro frontends, microservices and cloud-native services, and the standard is simple: no known vulnerabilities in critical applications, and good visibility of what’s running in production.</p>
+          <p>I sit between product and engineering. Product Owners, architects, the Head of Engineering and executives use me as a sounding board, and I try to keep delivery tied to what customers and colleagues actually need.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="work" aria-labelledby="work-h">
+      <h2 id="work-h">What I’ve changed</h2>
+      <ul class="changes">
+        <li>
+          <h3>Patching went from days to hours</h3>
+          <p>I pushed for one-touch patching across our applications, so routine security updates stopped being a multi-day effort.</p>
+          <div class="shift" aria-label="From 3 days to 3 hours"><s>3 days</s><span aria-hidden="true">to</span><mark>3 hours</mark></div>
+        </li>
+        <li>
+          <h3>Canary deployments, first in the mini-app space</h3>
+          <p>We were the first team at the bank to release mini-apps through canary deployments: new versions go to a small share of traffic first, and they only roll out further once they’re proven.</p>
+        </li>
+        <li>
+          <h3>Zero vulnerabilities as a habit</h3>
+          <p>Snyk scanning built into delivery keeps our critical applications free of known vulnerabilities, rather than relying on clean-up sprints.</p>
+        </li>
+        <li>
+          <h3>Seeing what production is doing</h3>
+          <p>Adobe Analytics for customer behaviour, AppDynamics and Splunk for alerting and monitoring, so issues reach us before they reach customers.</p>
+        </li>
+        <li>
+          <h3>AI tools, used with coaching</h3>
+          <p>Pluralsight Flow shows where engineering time actually goes, and Cursor AI speeds up everyday work. I use both to coach engineers individually, not to rank them.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="block" id="experience" aria-labelledby="exp-h">
+      <h2 id="exp-h">Experience</h2>
+      <div class="roles">
+        <div class="employer">
+          <div class="employer-head"><h3>NAB</h3><span class="loc">Melbourne</span></div>
+          <div class="role-row"><span class="when">May 2022 – now</span>
+            <div class="what"><b>Engineering Manager, Open Banking</b><span class="now">Current</span>
+              <p>Service owner for 25+ applications. Leads an 18+ person onshore and offshore engineering team.</p></div></div>
+          <div class="role-row"><span class="when">Mar 2021 – May 2022</span>
+            <div class="what"><b>Consultant Product Owner</b>
+              <p>Owned the backlog for Open Banking platform features and compliance deliverables.</p></div></div>
+          <div class="role-row"><span class="when">Apr 2020 – Aug 2020</span>
+            <div class="what"><b>Senior Business Analyst</b> (contract)
+              <p>Foreign currency accounts on mobile: requirements, microservice design, API mapping, domain and data models.</p></div></div>
+        </div>
+
+        <div class="employer">
+          <div class="employer-head"><h3>Contract roles</h3><span class="loc">Melbourne, 2020 – 2021</span></div>
+          <div class="role-row"><span class="when">Jan 2021 – Mar 2021</span>
+            <div class="what"><b>Consultant</b>, Services Australia</div></div>
+          <div class="role-row"><span class="when">Oct 2020 – Jan 2021</span>
+            <div class="what"><b>Systems Analyst</b>, ANZ</div></div>
+          <div class="role-row"><span class="when">Aug 2020 – Oct 2020</span>
+            <div class="what"><b>Technical Specialist Consultant</b>, IQ Group
+              <p>Technical BA for the integration squad: email, XML file and API integrations with utility connection providers and CustomerGauge.</p></div></div>
+        </div>
+
+        <div class="employer">
+          <div class="employer-head"><h3>Link Group</h3><span class="loc">Sydney, then Melbourne</span></div>
+          <div class="role-row"><span class="when">Aug 2018 – Apr 2020</span>
+            <div class="what"><b>Technical Business Analyst</b>
+              <p>Mobile app and microservices. Data engineering, domain and data modelling.</p></div></div>
+          <div class="role-row"><span class="when">Nov 2013 – Aug 2018</span>
+            <div class="what"><b>Test Lead</b>
+              <p>Onshore–offshore coordination with Mindtree, requirement elicitation and end-to-end delivery through UAT.</p></div></div>
+        </div>
+
+        <div class="employer">
+          <div class="employer-head"><h3>Mindtree</h3><span class="loc">Bengaluru, then Sydney</span></div>
+          <div class="role-row"><span class="when">Aug 2011 – Nov 2013</span>
+            <div class="what"><b>Senior Test Engineer, then Test Specialist</b></div></div>
+        </div>
+
+        <div class="employer">
+          <div class="employer-head"><h3>Qcon Solutions</h3><span class="loc">Bengaluru</span></div>
+          <div class="role-row"><span class="when">Mar 2010 – Aug 2011</span>
+            <div class="what"><b>Test Engineer</b>
+              <p>Verification and validation, database and web services testing for learning management, ERP and CRM platforms.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="toolkit" aria-labelledby="kit-h">
+      <h2 id="kit-h">Toolkit</h2>
+      <div class="kit">
+        <div><h3>Delivery</h3><p>Agile and Scrum, product ownership, backlog and quarterly planning, requirement elicitation, stakeholder management</p></div>
+        <div><h3>Engineering</h3><p>Micro frontends, microservices, cloud-native platforms on AWS, CI/CD pipelines, canary releases</p></div>
+        <div><h3>Quality and operations</h3><p>Snyk, AppDynamics, Splunk, Adobe Analytics, Pluralsight Flow, Cursor AI</p></div>
+      </div>
+    </section>
+
+    <section class="block" id="certs" aria-labelledby="certs-h">
+      <h2 id="certs-h">Certifications and education</h2>
+      <ul class="certs">
+        <li><span>AWS Certified Cloud Practitioner<span class="issuer">Amazon Web Services</span></span><time datetime="2026-04">2026</time></li>
+        <li><span>Certified Scrum Product Owner<span class="issuer">Scrum Alliance</span></span><time datetime="2021-09">2021</time></li>
+        <li><span>Certified ScrumMaster<span class="issuer">Scrum Alliance</span></span><time datetime="2021-03">2021</time></li>
+        <li><span>Scrum Fundamentals Certified<span class="issuer">VMEdu</span></span><time datetime="2020-10">2020</time></li>
+        <li><span>Business Analysis Foundations, Agile Requirements Foundations, Managing Project Stakeholders<span class="issuer">LinkedIn Learning</span></span><time datetime="2020-04">2020</time></li>
+        <li><span>Bachelor of Technology, with Distinction<span class="issuer">Bharath University</span></span><time datetime="2008">2004 – 2008</time></li>
+      </ul>
+    </section>
+  </main>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h" class="big">Let’s talk about platforms, teams and shipping safely.</h2>
+    <div class="links">
+      <a class="primary" href="https://www.linkedin.com/in/chandandash06/">Message me on LinkedIn</a>
+      <a href="https://github.com/chandan-dash">GitHub</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Chandan Dash. Hosted on GitHub Pages.</footer>
+</div>
+
+</body>
+</html>
